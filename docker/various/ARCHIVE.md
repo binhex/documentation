@@ -65,9 +65,9 @@ me being unhappy with the project.
 If you are running one of the VPN images right now, it will keep running. But it
 will not be updated from here on, so please plan to move before 1 March 2027.
 
-## Still want a VPN? Your three options
+## Still want a VPN? Your four options
 
-You have three realistic ways to keep a VPN in front of your download client.
+You have four realistic ways to keep a VPN in front of your download client.
 Here is how they compare in practice.
 
 | Option | What it is | Notes |
@@ -75,6 +75,7 @@ Here is how they compare in practice.
 | Gluetun (recommended) | A separate container that owns the VPN, and your app containers run inside its network | Reliable but can be a challenge to configure |
 | Unraid built in WireGuard | Unraid's own VPN manager, tunnels selected containers | Easy to set up for Unraid users, however it does not support dynamic incoming port assignment at present |
 | Router level VPN | The router does the VPN, devices behind it use it | Most control but requires advanced router configuration |
+| hotio VPN images | The VPN is built into the same container as the app | Closest to what my images did, maintained by hotio; WireGuard only |
 
 ### Option 1: Gluetun (recommended)
 
@@ -356,6 +357,24 @@ I have never used this, so I am not going to invent steps for it. In general you
 want a kill switch on the router and you want to be careful about which devices
 or IPs are routed through the tunnel, otherwise everything behind the router
 goes through your provider, including things that will complain about it.
+
+### Option 4: hotio VPN images
+
+If you would rather keep the VPN inside the same container as the app, which is
+what my images did, hotio publishes images built that way. qBittorrent, Deluge
+and SABnzbd all include VPN support in the image itself, so moving to one of
+these is closer to the setup you already have than moving to gluetun.
+
+The VPN side is WireGuard only. ProtonVPN and PIA are handled for you, including
+retrieving the incoming port, and any other provider works with a `wg0.conf`
+placed in `/config/wireguard`. LAN access is controlled with `VPN_LAN_NETWORK`
+and the incoming port with `VPN_AUTO_PORT_FORWARD`.
+
+The variable list takes a bit of reading, so start here:
+<https://hotio.dev/containers/base/>
+
+hotio maintains these images, so support for them is his, not mine. I have not
+run them myself, so treat this as a pointer rather than a guide I have tested.
 
 ## A few last words
 
