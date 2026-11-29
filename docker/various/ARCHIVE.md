@@ -52,19 +52,18 @@ me being unhappy with the project.
   state of these images.
 - **The images will not disappear overnight.** They stay available for a while,
   so existing setups keep working and you have time to move.
-- **After 3 months the images will be removed.** I do not want to leave old,
-  unpatched images sitting in a registry for people to pull and deploy, because
-  an image that nobody updates becomes a security problem, and that is worse
-  than an image that is gone. So 3 months after archiving, I will delete them.
-  Please treat that as a deadline, not a suggestion.
+- **The images will be removed on 1 March 2027.** That is 3 months after
+  archiving. I do not want to leave old, unpatched images sitting in a registry
+  for people to pull and deploy, because an image that nobody updates becomes a
+  security problem, and that is worse than an image that is gone. Please treat
+  that as a deadline, not a suggestion.
 - **My non VPN images carry on as normal.** deluge, qbittorrent, sabnzbd and the
   rest of the non VPN image family stay supported and updated exactly as they
   are now. They are simpler, they are stable, and they are the reason I can keep
   going with those while I stop the VPN side.
 
 If you are running one of the VPN images right now, it will keep running. But it
-will not be updated from here on, so please plan to move at some point in the
-next 3 months.
+will not be updated from here on, so please plan to move before 1 March 2027.
 
 ## Still want a VPN? Your three options
 
@@ -372,7 +371,7 @@ A few practical notes:
 - **Your app data is fine.** The non VPN images use the same config and data
   layout, so a move is usually just a network change and a container swap.
 - **Do not leave the VPN images running indefinitely.** They will not be updated
-  from here, and after 3 months they will be removed.
+  from here, and they will be removed on 1 March 2027.
 
 Thank you to everyone who used these images, reported bugs, sent logs, and put
 up with the long gaps between releases. It has been a genuinely fun project, and
