@@ -377,3 +377,11 @@ Thank you to everyone who used these images, reported bugs, sent logs, and put
 up with the long gaps between releases. It has been a genuinely fun project, and
 the reason I am stopping is simply that I would rather end it properly than let
 it quietly fall apart.
+
+## Where to get support
+
+The non VPN images keep their own support threads on the Unraid forums:
+
+- **deluge** - [support thread](https://forums.unraid.net/topic/44117-support-binhex-deluge/)
+- **qbittorrent** - [support thread](https://forums.unraid.net/topic/192161-support-binhex-qbittorrent/)
+- **sabnzbd** - [support thread](https://forums.unraid.net/topic/44118-support-binhex-sabnzbd)
