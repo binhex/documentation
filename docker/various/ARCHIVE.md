@@ -346,6 +346,18 @@ The official docs are here and are worth reading before you start, they cover
 the routing and NAT details:
 <https://docs.unraid.net/unraid-os/system-administration/secure-your-server/secure-your-outgoing-comms/>
 
+The one thing this option does not give you is an incoming port, which torrents
+want. A community user script closes that gap for providers that support
+NAT-PMP:
+
+<https://github.com/sombreserotonin/p2p-port-forward>
+
+It runs as an Unraid User Script and keeps a NAT-PMP port forward open for your
+torrent client behind the built-in WireGuard tunnel. It needs Unraid 6.12 or
+later and a provider that does NAT-PMP; the author has tested ProtonVPN, and PIA
+is not covered. It is not mine and I have not run it, so support for it goes to
+its author.
+
 ### Option 3: Router level VPN
 
 The last option is to do the VPN on the router instead of on the server, for
