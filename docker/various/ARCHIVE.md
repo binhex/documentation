@@ -52,11 +52,10 @@ me being unhappy with the project.
   state of these images.
 - **The images will not disappear overnight.** They stay available for a while,
   so existing setups keep working and you have time to move.
-- **The images will be removed on 1 March 2027.** That is 3 months after
-  archiving. I do not want to leave old, unpatched images sitting in a registry
-  for people to pull and deploy, because an image that nobody updates becomes a
-  security problem, and that is worse than an image that is gone. Please treat
-  that as a deadline, not a suggestion.
+- **The images will be removed on 1 March 2027.** I do not want to leave old,
+  unpatched images sitting in a registry for people to pull and deploy, because
+  an image that nobody updates becomes a security problem, and that is worse
+  than an image that is gone. Please treat that as a deadline, not a suggestion.
 - **My non VPN images carry on as normal.** deluge, qbittorrent, sabnzbd and the
   rest of the non VPN image family stay supported and updated exactly as they
   are now. They are simpler, they are stable, and they are the reason I can keep
