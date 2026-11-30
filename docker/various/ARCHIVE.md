@@ -3,11 +3,11 @@
 Hi all, this is the announcement I have been putting off for a while, so I will
 keep it short and honest.
 
-I am archiving this repository, and the other binhex VPN images, and I want to
-explain why, what happens to the images you are already running, and how you can
-keep a VPN setup going if you still want one. The short version: the images are
-being retired, but you are not left without options, and my recommendation is at
-the bottom of this document.
+I am archiving the binhex VPN Docker images, and I want to explain why, what
+happens to the images you are already running, and how you can keep a VPN setup
+going if you still want one. The short version: the images are being retired,
+but you are not left without options, and my recommendation is at the bottom of
+this document.
 
 ## Why am I archiving these images?
 
@@ -43,7 +43,7 @@ me being unhappy with the project.
 
 ## What happens next
 
-- **The GitHub repository will be archived.** It becomes read only. You can
+- **The GitHub repositories will be archived.** They become read only. You can
   still read the code, clone it and fork it, but you cannot open a new issue,
   comment on one, or send a pull request. Anything outstanding at that point
   stays open, unanswered.
