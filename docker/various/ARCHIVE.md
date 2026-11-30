@@ -11,8 +11,16 @@ this document.
 
 ## Why am I archiving these images?
 
-Four reasons, in the order they actually hit me.
+Four reasons, the biggest one first.
 
+- **The code has grown organically and I am not happy with it.** These images,
+  and the scripts that build them, were added to over years, one fix on top of
+  another. Some of it is workarounds that made sense at the time and are still
+  sitting there, and some of it is just not pleasant code to read anymore. It is
+  not a code base I am proud of, and it is harder to manage and maintain in its
+  current state than it should be. Doing it properly would mean a rebuild rather
+  than another patch, and that is not a job I can take on alongside everything
+  else. I would rather stop here than keep bolting things onto it.
 - **Time.** These images take a lot of my free time to keep alive. Every VPN
   provider change, every new provider feature, every base image rebuild turns
   into hours of testing across OpenVPN, WireGuard, port forwarding and the app
@@ -28,14 +36,6 @@ Four reasons, in the order they actually hit me.
   behaviour. Keeping up with all of it, across several images, is a treadmill
   that never stops. Given the choice between doing it badly and stepping off, I
   am stepping off.
-- **The code has grown organically and I am not happy with it.** These images,
-  and the scripts that build them, were added to over years, one fix on top of
-  another. Some of it is workarounds that made sense at the time and are still
-  sitting there, and some of it is just not pleasant code to read anymore. It is
-  not a code base I am proud of, and it is harder to manage and maintain in its
-  current state than it should be. Doing it properly would mean a rebuild rather
-  than another patch, and that is not a job I can take on alongside everything
-  else. I would rather stop here than keep bolting things onto it.
 
 I want to be clear that this is not a reaction to any single problem or person.
 The images have done well for a long time. This is me running out of road, not
