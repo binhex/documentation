@@ -224,7 +224,7 @@ FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24,192.168.2.0/24
 4. If you want the app to pick up the forwarded port automatically (see the
    next section), also set on the gluetun template:
    - **HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE** set to
-     `{"auth":"basic","username":"admin","password":"<password>"}`
+     `{"auth":"basic","username":"<username>","password":"<password>"}`
    - Keep the control server **container** port at `8000`. The host side of
      that mapping can be anything that is free, for example `8001`, because the
      app talks to gluetun internally and always uses `8000`.
@@ -236,7 +236,7 @@ FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24,192.168.2.0/24
    - **GLUETUN_INCOMING_PORT** set to `yes` if you enabled port forwarding.
    - **GLUETUN_CONTROL_SERVER_PORT** set to `8000`.
    - **GLUETUN_CONTROL_SERVER_USERNAME** set to the username from the gluetun
-     auth role, for example `admin`.
+     auth role.
    - **GLUETUN_CONTROL_SERVER_PASSWORD** set to the password from the gluetun
      auth role.
 6. Start the gluetun container first, watch its log until it reports it is
@@ -262,7 +262,7 @@ docker run -d \
     -e SERVER_COUNTRIES=Netherlands \
     -e FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24 \
     -e VPN_PORT_FORWARDING=on \
-    -e HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE='{"auth":"basic","username":"admin","password":"<password>"}' \
+    -e HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE='{"auth":"basic","username":"<username>","password":"<password>"}' \
     qmcgaw/gluetun
 ```
 
@@ -277,7 +277,7 @@ docker run -d \
     -v /etc/localtime:/etc/localtime:ro \
     -e GLUETUN_INCOMING_PORT=yes \
     -e GLUETUN_CONTROL_SERVER_PORT=8000 \
-    -e GLUETUN_CONTROL_SERVER_USERNAME=admin \
+    -e GLUETUN_CONTROL_SERVER_USERNAME=<username> \
     -e GLUETUN_CONTROL_SERVER_PASSWORD=<password> \
     -e WEBUI_PORT=8080 \
     -e PUID=0 \
@@ -419,5 +419,5 @@ there is one for my gluetun template as well:
 - **deluge** - [support thread](https://forums.unraid.net/topic/44117-support-binhex-deluge/)
 - **qbittorrent** - [support thread](https://forums.unraid.net/topic/192161-support-binhex-qbittorrent/)
 - **sabnzbd** - [support thread](https://forums.unraid.net/topic/44118-support-binhex-sabnzbd)
-- **gluetun template** - [support thread](https://forums.unraid.net/topic/201502-support-binhex-gluetun-template).
-  That thread is for the template itself, not for gluetun or your VPN provider.
+- **gluetun template** - [support thread](https://forums.unraid.net/topic/201502-support-binhex-gluetun-template)
+  (Template support only).
