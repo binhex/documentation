@@ -419,5 +419,5 @@ there is one for my gluetun template as well:
 - **deluge** - [support thread](https://forums.unraid.net/topic/44117-support-binhex-deluge/)
 - **qbittorrent** - [support thread](https://forums.unraid.net/topic/192161-support-binhex-qbittorrent/)
 - **sabnzbd** - [support thread](https://forums.unraid.net/topic/44118-support-binhex-sabnzbd)
-- **gluetun template** - [support thread](https://forums.unraid.net/topic/201502-support-binhex-gluetun-template)
+- **gluetun** - [support thread](https://forums.unraid.net/topic/201502-support-binhex-gluetun-template)
   (Template support only).
