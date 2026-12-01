@@ -238,8 +238,7 @@ FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24,192.168.2.0/24
    - **GLUETUN_CONTROL_SERVER_USERNAME** set to the username from the gluetun
      auth role, for example `admin`.
    - **GLUETUN_CONTROL_SERVER_PASSWORD** set to the password from the gluetun
-     auth role. All three have to match gluetun, or the app cannot read the
-     forwarded port.
+     auth role.
 6. Start the gluetun container first, watch its log until it reports it is
    connected and shows your VPN public IP, then start the app.
 
