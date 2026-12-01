@@ -234,8 +234,12 @@ FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24,192.168.2.0/24
    - **Remove the app's own port mappings.** They are no longer used, because
      the ports now live on gluetun.
    - **GLUETUN_INCOMING_PORT** set to `yes` if you enabled port forwarding.
-   - **GLUETUN_CONTROL_SERVER_PORT** `8000`, and the control server username and
-     password must match the ones you put in the gluetun auth role above.
+   - **GLUETUN_CONTROL_SERVER_PORT** set to `8000`.
+   - **GLUETUN_CONTROL_SERVER_USERNAME** set to the username from the gluetun
+     auth role, for example `admin`.
+   - **GLUETUN_CONTROL_SERVER_PASSWORD** set to the password from the gluetun
+     auth role. All three have to match gluetun, or the app cannot read the
+     forwarded port.
 6. Start the gluetun container first, watch its log until it reports it is
    connected and shows your VPN public IP, then start the app.
 
