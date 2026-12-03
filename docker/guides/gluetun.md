@@ -1,37 +1,327 @@
 # Gluetun Guide
 
-## Common container settings
+## What you need before you start
 
-| Environment Variable | Value | Description |
-|----------------------|-------|-------------|
-| `FIREWALL_OUTBOUND_SUBNETS` | `<CIDR for your network>` | Same as `LAN_NETWORK` for the existing binhex *VPN containers |
-| `VPN_PORT_FORWARDING` | `on` | Forces port forwarding |
-| `PORT_FORWARD_ONLY` | `on` | Enforce port forward enabled endpoints only (recommended) |
+1. A VPN provider account that supports port forwarding if you want incoming
+   connections (useful for torrents). PIA, ProtonVPN and AirVPN all do.
+2. Your provider credentials:
 
-## PIA container settings
+- **ProtonVPN (WireGuard, what I use):** a WireGuard private key. Generate a
+WireGuard config in your ProtonVPN account and copy the `PrivateKey` line.
+- **PIA (OpenVPN):** your PIA username (looks like `p1234567`) and password.
+- **AirVPN (WireGuard):** a WireGuard private key from your AirVPN client area.
 
-| Environment Variable | Value | Description |
-|----------------------|-------|-------------|
-| `VPN_SERVICE_PROVIDER` | `PIA` | VPN provider |
-| `VPN_TYPE` | `openvpn` | Gluetun VPN type for PIA is openvpn only |
-| `OPENVPN_USER` | `<your PIA username>` | This will be in the format piaxxxxxxx |
-| `OPENVPN_PASSWORD` | `<your PIA password>` | Your PIA password |
-| `SERVER_HOSTNAMES` | `<port forward enabled endpoints>` | List of port forward enabled endpoints [here](https://gist.github.com/binhex/0d8bc1974bad90f8a61d2d4219ef862c) |
+3. Your LAN subnet in CIDR form, for example `192.168.1.0/24`, covered in the
+   next section if you are not sure how to work that out.
+4. The non VPN version of your app image. These are drop in replacements:
 
-## ProtonVPN container settings
+- `arch-delugevpn` becomes [arch-deluge](https://github.com/binhex/arch-deluge)
+- `arch-qbittorrentvpn` becomes [arch-qbittorrent](https://github.com/binhex/arch-qbittorrent)
+- `arch-sabnzbdvpn` becomes [arch-sabnzbd](https://github.com/binhex/arch-sabnzbd)
 
-| Environment Variable | Value | Description |
-|----------------------|-------|-------------|
-| `VPN_SERVICE_PROVIDER` | `protonvpn` | VPN provider |
-| `VPN_TYPE` | `wireguard` | ProtonVPN supports openvpn and wireguard, (wireguard recommended) |
-| `WIREGUARD_PRIVATE_KEY` | - | Copied from generated Proton connection file |
-| `WIREGUARD_PUBLIC_KEY` | - | Copied from generated Proton connection file |
-| `SERVER_COUNTRIES` | `<select or leave empty>` | Select country or leave blank |
-| `SERVER_CITIES` | `<select or leave empty>` | Select city or leave blank |
+Gluetun's full provider list and the exact variable names for each one are in
+its wiki: <https://github.com/qdm12/gluetun-wiki>
 
-## AirVPN settings
+## UNRAID users (templates)
 
-| Environment Variable | Value | Description |
-|----------------------|-------|-------------|
-| `VPN_SERVICE_PROVIDER` | `airvpn` | VPN provider |
-| `VPN_TYPE` | `wireguard` | AirVPN supports openvpn and wireguard, (wireguard recommended) |
+1. Install **my** Gluetun template, `binhex-official-gluetun`, from Community
+   Applications (search for `gluetun` and pick the one by binhex). Suggestion is
+   to name the container after the app/protocol/purpose it will serve, for
+   example `gluetun-qbittorrent`.
+
+   Please use my template rather than one built by somebody else. Mine carries
+   the current environment variables, including `VPN_PORT_FORWARDING`,
+   `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE` and the rest of the control server
+   settings that the automatic incoming port setup depends on. A third party
+   Gluetun template may be missing those, and then the port forwarding side will
+   simply not work.
+2. Fill in the Gluetun template. This is the bare minimum that matters:
+   - **Path: /gluetun** set it to somewhere on your cache, for example
+     `/mnt/cache/appdata/config/gluetun-qbittorrent`.
+   - **VPN_SERVICE_PROVIDER** `protonvpn`, `private internet access`, `airvpn`
+     and so on.
+   - **VPN_TYPE** `wireguard` for ProtonVPN and AirVPN and `openvpn` for PIA.
+   - **Credentials** for your provider, see the list above.
+   - **SERVER_COUNTRIES** a country you want to exit from, for example
+     `Netherlands`. Leave the city, region and hostname fields blank unless you
+     need them.
+   - **FIREWALL_OUTBOUND_SUBNETS** your LAN subnet in CIDR form, for example
+     `192.168.1.0/24`, see "What is my LAN subnet?" above. Without this,
+     containers inside the tunnel cannot reach your other machines.
+   - **VPN_PORT_FORWARDING** set to `on` if you want incoming connections.
+     Skip it if you do not.
+   - Leave **Extra Parameters** as the template gives it. It already contains
+     `--cap-add=NET_ADMIN --device /dev/net/tun:/dev/net/tun`, which Gluetun
+     needs to create the tunnel.
+3. Add the app's WebUI port to the **gluetun** template, not to the app. For
+   example a port mapping of `8080` to `8080` for qBittorrent's WebUI, or `8112`
+   to `8112` for Deluge. Once the app sits inside Gluetun's network, Gluetun
+   owns all the published ports.
+4. If you want the app to pick up the forwarded port automatically (see the
+   next section), also set on the Gluetun template:
+   - **HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE** set to
+     `{"auth":"basic","username":"<username>","password":"<password>"}`
+   - Keep the control server **container** port at `8000`. The host side of
+     that mapping can be anything that is free, for example `8001`, because the
+     app talks to Gluetun internally and always uses `8000`.
+5. Now edit the app container, for example `binhex-qbittorrent`:
+   - **Network Type** change it to `Container` and enter the Gluetun container
+     name, for example `gluetun-qbittorrent`.
+   - **Remove the app's own port mappings.** They are no longer used, because
+     the ports now live on Gluetun.
+   - **GLUETUN_INCOMING_PORT** set to `yes` if you enabled port forwarding.
+   - **GLUETUN_CONTROL_SERVER_PORT** set to `8000`.
+   - **GLUETUN_CONTROL_SERVER_USERNAME** set to the username from the Gluetun
+     auth role.
+   - **GLUETUN_CONTROL_SERVER_PASSWORD** set to the password from the Gluetun
+     auth role.
+6. Start the Gluetun container first, watch its log until it reports it is
+   connected and shows your VPN public IP, then start the app.
+
+## Non-UNRAID users (docker run/compose)
+
+Same idea, two commands. This is ProtonVPN over WireGuard with a qBittorrent
+WebUI on port 8080, adjust to taste:
+
+```bash
+docker run -d \
+    --name=gluetun \
+    --cap-add=NET_ADMIN \
+    --device=/dev/net/tun:/dev/net/tun \
+    --restart=unless-stopped \
+    -p 8080:8080 \
+    -p 8000:8000 \
+    -v /path/to/gluetun:/gluetun \
+    -e VPN_SERVICE_PROVIDER=protonvpn \
+    -e VPN_TYPE=wireguard \
+    -e WIREGUARD_PRIVATE_KEY=<your-wireguard-private-key> \
+    -e SERVER_COUNTRIES=Netherlands \
+    -e FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24 \
+    -e VPN_PORT_FORWARDING=on \
+    -e HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE='{"auth":"basic","username":"<username>","password":"<password>"}' \
+    qmcgaw/gluetun
+```
+
+Then the app, with no VPN settings and no published ports of its own:
+
+```bash
+docker run -d \
+    --name=qbittorrent \
+    --network=container:gluetun \
+    -v /path/to/data:/data \
+    -v /path/to/config:/config \
+    -v /etc/localtime:/etc/localtime:ro \
+    -e GLUETUN_INCOMING_PORT=yes \
+    -e GLUETUN_CONTROL_SERVER_PORT=8000 \
+    -e GLUETUN_CONTROL_SERVER_USERNAME=<username> \
+    -e GLUETUN_CONTROL_SERVER_PASSWORD=<password> \
+    -e WEBUI_PORT=8080 \
+    -e PUID=0 \
+    -e PGID=0 \
+    binhex/arch-qbittorrent
+```
+
+Two things that catch people out here:
+
+- **The app must not publish ports itself.** `--network=container:gluetun` means
+  the app shares Gluetun's network, so the port mapping belongs on Gluetun. That
+  is why the example above has `-p 8080:8080` on Gluetun and none on the app.
+- **The control server port is the container port**, `8000`, not whatever port
+  you might have published on the host. The app is inside Gluetun's network, so
+  it talks to Gluetun's control server locally.
+
+## FAQ 1. Identify LAN
+
+Q. How do i identify what my LAN subnet is in CIDR (/XX) format?
+
+This is the bit most people trip over. Gluetun blocks access to private networks
+by default, which is a good thing, but it means it cannot reach back into your
+own network until you tell it which network that is. That is what
+`FIREWALL_OUTBOUND_SUBNETS` is for, and it wants a **subnet in CIDR notation**,
+which is not the same thing as your IP address.
+
+You need two numbers from any machine on your LAN: its IP address and its subnet
+mask. Then you combine them into one network value.
+
+**Windows**, run `ipconfig` and read these two lines:
+
+```text
+IPv4 Address. . . . . . . . . . . : 192.168.1.10
+Subnet Mask . . . . . . . . . . . : 255.255.255.0
+```
+
+**Linux, UNRAID or macOS**, run `ifconfig` and look for `inet` and `netmask`:
+
+```text
+inet 192.168.1.10  netmask 255.255.255.0
+```
+
+macOS shows the netmask in hex, for example `netmask 0xffffff00`, which is the
+same thing as `255.255.255.0`.
+
+In both cases the IP is `192.168.1.10` and the subnet mask is `255.255.255.0`,
+which is a `/24`. Take the first three numbers of the IP and put `/24` on the
+end, and you have `192.168.1.0/24`, which is the value you want:
+
+```bash
+FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24
+```
+
+Nearly every home network is one of these two:
+
+| Subnet mask | Prefix | What you enter |
+| --- | --- | --- |
+| `255.255.255.0` | `/24` | first three numbers of your IP, then `.0/24`, e.g. `192.168.1.0/24` |
+| `255.255.0.0` | `/16` | first two numbers of your IP, then `.0.0/16`, e.g. `192.168.0.0/16` |
+
+If your mask is something else, put your IP address and subnet mask into an
+online CIDR calculator such as <http://www.subnet-calculator.com/cidr.php> and
+copy the network value it gives you. Some tools show the prefix already, for
+example `inet 192.168.1.10/24`, in which case the value you want is the same
+first three numbers with `.0/24` on the end.
+
+If you have more than one LAN, separate the values with a comma:
+
+```bash
+FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24,192.168.2.0/24
+```
+
+## FAQ 2. ProtonVPN connection issues
+
+Q. ProtonVPN is unstable when i have multiple Gluetun containers running, why
+and how can i fix this?
+
+If you run more than one Gluetun container on ProtonVPN over WireGuard, **each
+container needs its own WireGuard private key**. One key is one connection, so
+two tunnels sharing a key fight over it, and what you see is both containers
+disconnecting and restarting over and over. It is an easy one to miss because a
+single tunnel works perfectly with the first key you make.
+
+To create a key for each tunnel:
+
+1. Log in and go to <https://account.protonvpn.com/downloads>.
+2. Select WireGuard and set the toggles to what you want (platform, NetShield,
+   VPN Accelerator and so on), because those settings are baked into the
+   generated config.
+3. Expand the country you want, pick a server, and click **Create**. Pick a
+   **different server for each tunnel**, so each one is a genuinely separate
+   connection and not several keys pointed at the same endpoint.
+4. Open the generated config and copy the `PrivateKey` line into
+   `WIREGUARD_PRIVATE_KEY` on that Gluetun container.
+5. Repeat for as many tunnels as you need, one key and one server per tunnel,
+   and keep a note of which key belongs to which container.
+
+## FAQ 3. PIA connection issues
+
+Q. I cannot seem to connect to PIA and i keep seeing the following message, what
+is the issue and how do i fix it?
+
+`WARN [openvpn] TLS Error: TLS key negotiation failed to occur within 20 seconds (check your network connectivity)`
+
+At present **(as of 1st Dec 2026)** PIA is going through a transition on it's
+VPN servers which is causing a ripple effect with Gluetun connectivity. The fix
+is to force update the list of servers from PIA, this can be achieved by doing
+the following procedure:
+
+1. Stop the Gluetun container.
+1. Left click the container and select edit.
+1. Copy the host path for path Container Path: /gluetun
+1. Run the following from an UNRAID 'terminal' (not the containers console),
+replacing the angled brackets with the host path from step 3. - this forces an
+update of the list of servers from PIA to ensure you have the latest server
+list:
+
+```bash
+docker run --rm -v <host path to root of gluetun config>:/gluetun qmcgaw/gluetun update -providers "private internet access" -minratio 0.1
+
+```
+
+1. Wait for this to complete it can take a minute or two.
+1. Start Gluetun container.
+
+## FAQ 4. Assigning incoming port to application
+
+Q. I need an incoming port for my application, how do i get the Gluetun assigned
+incoming port set for my application automatically?
+
+Gluetun has support for many popular VPN prpoviders, including providers which
+assign dynamic ports, such as ProtonVPN and PIA. In order to get the incoming
+port assigned set for your applicaiton please perform the following:
+
+- Set 'Network type' to 'Container'.
+- Set 'Container network' to `<name of the container running gluetun>`.
+- Make a note (screenshot works well) of all ports assigned for the application
+(you will need to create these in the Gluetun container configuration).
+- Remove all ports for the application container.
+- Set 'GLUETUN_INCOMING_PORT:' to 'yes'.
+- **Optional** Change 'GLUETUN_CONTROL_SERVER_PORT' to the value in the Gluetun
+container.
+- **Optional** Change 'GLUETUN_CONTROL_SERVER_USERNAME' to the value in the
+Gluetun container.
+- **Optional** Change 'GLUETUN_CONTROL_SERVER_PASSWORD' to the value in the
+Gluetun container.
+- Go to the Gluetun container and add in the application ports.
+
+**Notes:**
+
+- Not all docker images support automatic assignment of the incoming port, the
+binhex containers have built in support for Gluetun port assignment, this may
+not be true for docker images from other developers.
+- Most applications do NOT require an incoming port, please only use this if the
+application requires it as it adds complexity.
+- To view the assigned incoming port you can look at te contents of the text
+file `forwarded_port` located in the root of the host path for the bind mount of
+`/gluetun`, if you have a succesful port assignment then you should see
+the value of the port shown.
+
+## FAQ 5. Verify VPN tunnel IP
+
+Q. I want to verify that the VPN tunnel is working in my applications container,
+how do i do this?
+
+- Run the following command from your terminal (host machine, not container):
+
+```bash
+docker logs gluetun
+```
+
+This should end up saying it connected and print a public IP, that IP must not
+be your ISP assigned IP.
+
+- UNRAID Users - Left click the application container and select 'console' then
+run `curl ifconfig.io` if the returned IP address is not your ISP assigned IP
+then you correctly connected to the VPN tunnel.
+- Non UNRAID Users - Run `docker exec -it <container name> bash` and then run
+`curl ifconfig.io` if the returned IP address is not your ISP assigned IP then
+you correctly connected to the VPN tunnel.
+
+## FAQ 6. Verify port forward
+
+Q. I want to verify that the VPN incoming port assigned is correctly configured
+for the application (Deluge/qBittorrent/Nicotine) how do i do this?
+
+So each application will have its own place to identify the incoming port, i
+shall cover 3 popular applications:
+
+- Deluge
+
+1. Open the Deluge Web UI
+1. Click on XXX
+1. Click on XXX
+1. Identify if the port matches the port assigned to the Gluetun container
+
+- qBittorrent
+
+1. Open the qBittorrent Web UI
+1. Click on 'Options'
+1. Click on 'Connection' tab
+1. Incoming port will be the value for 'Port used for incoming connections:'
+1. Identify if the port matches the port assigned to the Gluetun container
+
+- Nicotine+
+
+1. Open thwe NoVNC Web UI
+1. Click on 'Configure chats' (also know as 'Preferences')
+1. Go to 'Network' on the left
+1. Look for the port number (number afte the colon) for 'Public IP address'
+1. Identify if the port matches the port assigned to the Gluetun container
