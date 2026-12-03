@@ -308,8 +308,9 @@ shall cover 3 popular applications:
 - Deluge
 
 1. Open the Deluge Web UI
-1. Click on XXX
-1. Click on XXX
+1. Click on 'Pefverences'
+1. Click on 'Network'
+1. Incoming port will be the value for 'Incoming Port'
 1. Identify if the port matches the port assigned to the Gluetun container
 
 - qBittorrent
