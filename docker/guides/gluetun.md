@@ -393,3 +393,5 @@ For example:-
 If you want to setup multiple Gluetun containers then ensure that the host port
 is unqiue (increment port by 1 for example) and the configuration paths are
 unique (use container name for the config path) for each container.
+
+Note: If you are using VPN provider ProtonVPN then please ensure you read [this](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-2-protonvpn-connection-issues)
