@@ -362,3 +362,30 @@ you will need to fix up your configuration manually, here are the changes:
 1. Delete variable (env var) `DNS_UPSTREAM_PLAIN_ADDRESSES` (can cause ip leak, thus recommend delete)
 1. Rename variable (env var) `STORAGE_FILEPATH` to `STORAGE_SERVERS_DIRECTORY_PATH` and change the value to be `/gluetun/storage/`
 1. Rename variable (env var) `FIREWALL_DEBUG` to `FIREWALL_IPTABLES_LOG_LEVEL` and set the value to `info`
+
+## FAQ 10. Multiple Gluetun containers
+
+Q. I have multiple applications that i would like to run through the Gluetun
+VPN tunnel, do i need multiple Gluetun containers or can i get multiple
+applications to share the networking of a single Gluetun containers network?
+
+You will need a seperate Gluetun container for every application that requires
+an incoming port.
+
+If you have several containers that do not require an incoming port then they
+can share a single Gluetun containers network (as long as no port conflicts
+exist).
+
+For example:-
+
+- gluetun-bittorrent
+  - Application container(s):- qBittorrent
+  - Notes:- Requires incoming port
+
+- gluetun-soulseek
+  - Application container(s):- Nicotine+
+  - Notes:- Requires incoming port
+
+- gluetun-generic
+  - Application container(s):- Byparr, Bitmagnet, Jackett, Prowlarr
+  - Notes:- No incoming port required, shared tunnel
