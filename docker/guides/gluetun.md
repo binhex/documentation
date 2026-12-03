@@ -7,7 +7,7 @@
 2. Your provider credentials:
 
 - **ProtonVPN (WireGuard, what I use):** a WireGuard private key. Generate a
-WireGuard config in your ProtonVPN account and copy the `PrivateKey` line.
+  WireGuard config in your ProtonVPN account and copy the `PrivateKey` line.
 - **PIA (OpenVPN):** your PIA username (looks like `p1234567`) and password.
 - **AirVPN (WireGuard):** a WireGuard private key from your AirVPN client area.
 
@@ -35,6 +35,7 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
    settings that the automatic incoming port setup depends on. A third party
    Gluetun template may be missing those, and then the port forwarding side will
    simply not work.
+
 2. Fill in the Gluetun template. This is the bare minimum that matters:
    - **Path: /gluetun** set it to somewhere on your cache, for example
      `/mnt/cache/appdata/config/gluetun-qbittorrent`.
@@ -46,8 +47,8 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
      `Netherlands`. Leave the city, region and hostname fields blank unless you
      need them.
    - **FIREWALL_OUTBOUND_SUBNETS** your LAN subnet in CIDR form, for example
-     `192.168.1.0/24`, see "What is my LAN subnet?" above. Without this,
-     containers inside the tunnel cannot reach your other machines.
+     `192.168.1.0/24`, [see here](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-1-identify-lan)
+     if you are unsure wha this should be.
    - **VPN_PORT_FORWARDING** set to `on` if you want incoming connections.
      Skip it if you do not.
    - Leave **Extra Parameters** as the template gives it. It already contains
@@ -169,10 +170,10 @@ FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24
 
 Nearly every home network is one of these two:
 
-| Subnet mask | Prefix | What you enter |
-| --- | --- | --- |
-| `255.255.255.0` | `/24` | first three numbers of your IP, then `.0/24`, e.g. `192.168.1.0/24` |
-| `255.255.0.0` | `/16` | first two numbers of your IP, then `.0.0/16`, e.g. `192.168.0.0/16` |
+| Subnet mask     | Prefix | What you enter                                                      |
+| --------------- | ------ | ------------------------------------------------------------------- |
+| `255.255.255.0` | `/24`  | first three numbers of your IP, then `.0/24`, e.g. `192.168.1.0/24` |
+| `255.255.0.0`   | `/16`  | first two numbers of your IP, then `.0.0/16`, e.g. `192.168.0.0/16` |
 
 If your mask is something else, put your IP address and subnet mask into an
 online CIDR calculator such as <http://www.subnet-calculator.com/cidr.php> and
@@ -226,12 +227,12 @@ the following procedure:
 1. Stop the Gluetun container.
 1. Left click the container and select edit.
 1. If your template has this env var then delete it:
-`PRIVATE_INTERNET_ACCESS_OPENVPN_ENCRYPTION_PRESET`
+   `PRIVATE_INTERNET_ACCESS_OPENVPN_ENCRYPTION_PRESET`
 1. Copy the host path for path Container Path: /gluetun
 1. Run the following from an UNRAID 'terminal' (not the containers console),
-replacing the angled brackets with the host path from step 3. - this forces an
-update of the list of servers from PIA to ensure you have the latest server
-list:
+   replacing the angled brackets with the host path from step 3. - this forces an
+   update of the list of servers from PIA to ensure you have the latest server
+   list:
 
 ```bash
 docker run --rm -v <host path to root of gluetun config>:/gluetun qmcgaw/gluetun update -providers "private internet access" -minratio 0.1
@@ -253,33 +254,33 @@ port assigned set for your applicaiton please perform the following:
 - Set 'Network type' to 'Container'.
 - Set 'Container network' to `<name of the container running gluetun>`.
 - Make a note (screenshot works well) of all ports assigned for the application
-(you will need to create these in the Gluetun container configuration).
+  (you will need to create these in the Gluetun container configuration).
 - Remove all ports for the application container.
 - Set 'GLUETUN_INCOMING_PORT:' to 'yes'.
 - **Optional** Change 'GLUETUN_CONTROL_SERVER_PORT' to the value in the Gluetun
-container.
+  container.
 - **Optional** Change 'GLUETUN_CONTROL_SERVER_USERNAME' to the value in the
-Gluetun container.
+  Gluetun container.
 - **Optional** Change 'GLUETUN_CONTROL_SERVER_PASSWORD' to the value in the
-Gluetun container.
+  Gluetun container.
 - Go to the Gluetun container and add in the application ports.
 
 **Notes:**
 
 - Not all docker images support automatic assignment of the incoming port, the
-binhex containers have built in support for Gluetun port assignment, this may
-not be true for docker images from other developers.
+  binhex containers have built in support for Gluetun port assignment, this may
+  not be true for docker images from other developers.
 - Most applications do NOT require an incoming port, please only use this if the
-application requires it as it adds complexity.
+  application requires it as it adds complexity.
 
 ## FAQ 5. View VPN assigned incoming port
 
 Q. I want to find out what the gluetun incoming port is, how do i do this?
 
 - To view the assigned incoming port you can look at the contents of the text
-file `forwarded_port` located in the root of the host path for the bind mount of
-`/gluetun`, if you have a succesful port assignment then you should see
-the value of the port shown.
+  file `forwarded_port` located in the root of the host path for the bind mount of
+  `/gluetun`, if you have a succesful port assignment then you should see
+  the value of the port shown.
 
 ## FAQ 6. Verify VPN tunnel IP
 
@@ -301,12 +302,12 @@ Q. I want to verify that the application container using the gluetun containers
 network has a VPN assigned public IP address, how do i do this?
 
 - UNRAID Users - Left click the application container and select 'console' then
-run `curl ifconfig.io` if the returned IP address is not your ISP assigned IP
-then you correctly connected to the VPN tunnel.
+  run `curl ifconfig.io` if the returned IP address is not your ISP assigned IP
+  then you correctly connected to the VPN tunnel.
 
 - Non UNRAID Users - Run `docker exec -it <container name> bash` and then run
-`curl ifconfig.io` if the returned IP address is not your ISP assigned IP then
-you correctly connected to the VPN tunnel.
+  `curl ifconfig.io` if the returned IP address is not your ISP assigned IP then
+  you correctly connected to the VPN tunnel.
 
 ## FAQ 8. Verify port forward
 
