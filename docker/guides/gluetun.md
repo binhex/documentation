@@ -1,6 +1,6 @@
 # Gluetun Guide
 
-## What you need before you start {#prerequisites}
+## What you need before you start
 
 1. A VPN provider account that supports port forwarding if you want incoming
    connections (useful for torrents). PIA, ProtonVPN and AirVPN all do.
@@ -22,7 +22,7 @@ WireGuard config in your ProtonVPN account and copy the `PrivateKey` line.
 Gluetun's full provider list and the exact variable names for each one are in
 its wiki: <https://github.com/qdm12/gluetun-wiki>
 
-## UNRAID users (templates) <a id="unraid-run"></a>
+## UNRAID users
 
 1. Install **my** Gluetun template, `binhex-official-gluetun`, from Community
    Applications (search for `gluetun` and pick the one by binhex). Suggestion is
@@ -78,7 +78,7 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
 6. Start the Gluetun container first, watch its log until it reports it is
    connected and shows your VPN public IP, then start the app.
 
-## Non-UNRAID users (docker run/compose) <a id="non-unraid-run"></a>
+## Non-UNRAID users
 
 Same idea, two commands. This is ProtonVPN over WireGuard with a qBittorrent
 WebUI on port 8080, adjust to taste:
@@ -130,7 +130,7 @@ Two things that catch people out here:
   you might have published on the host. The app is inside Gluetun's network, so
   it talks to Gluetun's control server locally.
 
-## FAQ 1. Identify LAN {#identify-lan}
+## FAQ 1. Identify LAN
 
 Q. How do i identify what my LAN subnet is in CIDR (/XX) format?
 
@@ -186,7 +186,7 @@ If you have more than one LAN, separate the values with a comma:
 FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24,192.168.2.0/24
 ```
 
-## FAQ 2. ProtonVPN connection issues {#protonvpn-connection-issues}
+## FAQ 2. ProtonVPN connection issues
 
 Q. ProtonVPN is unstable when i have multiple Gluetun containers running, why
 and how can i fix this?
@@ -211,7 +211,7 @@ To create a key for each tunnel:
 5. Repeat for as many tunnels as you need, one key and one server per tunnel,
    and keep a note of which key belongs to which container.
 
-## FAQ 3. PIA connection issues {#pia-connection-issues}
+## FAQ 3. PIA connection issues
 
 Q. I cannot seem to connect to PIA and i keep seeing the following message, what
 is the issue and how do i fix it?
@@ -241,7 +241,7 @@ docker run --rm -v <host path to root of gluetun config>:/gluetun qmcgaw/gluetun
 1. Wait for this to complete it can take a minute or two.
 1. Start Gluetun container.
 
-## FAQ 4. Assigning incoming port to application {#app-incoming-port}
+## FAQ 4. Assigning incoming port to application
 
 Q. I need an incoming port for my application, how do i get the Gluetun assigned
 incoming port set for my application automatically?
@@ -276,7 +276,7 @@ file `forwarded_port` located in the root of the host path for the bind mount of
 `/gluetun`, if you have a succesful port assignment then you should see
 the value of the port shown.
 
-## FAQ 5. Verify VPN tunnel IP {#verify-tunnel-ip}
+## FAQ 5. Verify VPN tunnel IP
 
 Q. I want to verify that the VPN tunnel is working in my applications container,
 how do i do this?
@@ -297,7 +297,7 @@ then you correctly connected to the VPN tunnel.
 `curl ifconfig.io` if the returned IP address is not your ISP assigned IP then
 you correctly connected to the VPN tunnel.
 
-## FAQ 6. Verify port forward {#verify-tunnel-port}
+## FAQ 6. Verify port forward
 
 Q. I want to verify that the VPN incoming port assigned is correctly configured
 for the application (Deluge/qBittorrent/Nicotine) how do i do this?
