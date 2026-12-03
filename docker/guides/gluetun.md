@@ -389,3 +389,7 @@ For example:-
 - gluetun-generic
   - Application container(s):- Byparr, Bitmagnet, Jackett, Prowlarr
   - Notes:- No incoming port required, shared tunnel
+
+If you want to setup multiple Gluetun containers then ensure that the host port
+is unqiue (increment port by 1 for example) and the configuration paths are
+unique (use container name for the config path) for each container.
