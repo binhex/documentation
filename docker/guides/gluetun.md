@@ -271,12 +271,17 @@ binhex containers have built in support for Gluetun port assignment, this may
 not be true for docker images from other developers.
 - Most applications do NOT require an incoming port, please only use this if the
 application requires it as it adds complexity.
-- To view the assigned incoming port you can look at te contents of the text
+
+## FAQ 5. View VPN assigned incoming port
+
+Q. I want to find out what the gluetun incoming port is, how do i do this?
+
+- To view the assigned incoming port you can look at the contents of the text
 file `forwarded_port` located in the root of the host path for the bind mount of
 `/gluetun`, if you have a succesful port assignment then you should see
 the value of the port shown.
 
-## FAQ 5. Verify VPN tunnel IP
+## FAQ 6. Verify VPN tunnel IP
 
 Q. I want to verify that the VPN tunnel is working in my applications container,
 how do i do this?
@@ -290,14 +295,20 @@ docker logs gluetun
 This should end up saying it connected and print a public IP, that IP must not
 be your ISP assigned IP.
 
+## FAQ 7. Verify application container public IP
+
+Q. I want to verify that the application container using the gluetun containers
+network has a VPN assigned public IP address, how do i do this?
+
 - UNRAID Users - Left click the application container and select 'console' then
 run `curl ifconfig.io` if the returned IP address is not your ISP assigned IP
 then you correctly connected to the VPN tunnel.
+
 - Non UNRAID Users - Run `docker exec -it <container name> bash` and then run
 `curl ifconfig.io` if the returned IP address is not your ISP assigned IP then
 you correctly connected to the VPN tunnel.
 
-## FAQ 6. Verify port forward
+## FAQ 8. Verify port forward
 
 Q. I want to verify that the VPN incoming port assigned is correctly configured
 for the application (Deluge/qBittorrent/Nicotine) how do i do this?
