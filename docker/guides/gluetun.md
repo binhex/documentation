@@ -48,7 +48,7 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
      need them.
    - **FIREWALL_OUTBOUND_SUBNETS** your LAN subnet in CIDR form, for example
      `192.168.1.0/24`, [see here](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-1-identify-lan)
-     if you are unsure wha this should be.
+     if you are unsure what this should be.
    - **VPN_PORT_FORWARDING** set to `on` if you want incoming connections.
      Skip it if you do not.
    - Leave **Extra Parameters** as the template gives it. It already contains
