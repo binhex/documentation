@@ -22,7 +22,7 @@ WireGuard config in your ProtonVPN account and copy the `PrivateKey` line.
 Gluetun's full provider list and the exact variable names for each one are in
 its wiki: <https://github.com/qdm12/gluetun-wiki>
 
-## UNRAID users (templates) {#unraid-run}
+## UNRAID users (templates) <a id="unraid-run"></a>
 
 1. Install **my** Gluetun template, `binhex-official-gluetun`, from Community
    Applications (search for `gluetun` and pick the one by binhex). Suggestion is
@@ -78,7 +78,7 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
 6. Start the Gluetun container first, watch its log until it reports it is
    connected and shows your VPN public IP, then start the app.
 
-## Non-UNRAID users (docker run/compose) {#non-unraid-run}
+## Non-UNRAID users (docker run/compose) <a id="non-unraid-run"></a>
 
 Same idea, two commands. This is ProtonVPN over WireGuard with a qBittorrent
 WebUI on port 8080, adjust to taste:
