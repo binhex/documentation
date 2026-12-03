@@ -11,9 +11,9 @@
 - **PIA (OpenVPN):** your PIA username (looks like `p1234567`) and password.
 - **AirVPN (WireGuard):** a WireGuard private key from your AirVPN client area.
 
-3. Your LAN subnet in CIDR form, for example `192.168.1.0/24`, covered in the
+1. Your LAN subnet in CIDR form, for example `192.168.1.0/24`, covered in the
    next section if you are not sure how to work that out.
-4. The non VPN version of your app image. These are drop in replacements:
+2. The non VPN version of your app image. These are drop in replacements:
 
 - `arch-delugevpn` becomes [arch-deluge](https://github.com/binhex/arch-deluge)
 - `arch-qbittorrentvpn` becomes [arch-qbittorrent](https://github.com/binhex/arch-qbittorrent)
@@ -249,7 +249,7 @@ incoming port set for my application automatically?
 
 Gluetun has support for many popular VPN prpoviders, including providers which
 assign dynamic ports, such as ProtonVPN and PIA. In order to get the incoming
-port assigned set for your applicaiton please perform the following:
+port assigned set for your application please perform the following:
 
 - Set 'Network type' to 'Container'.
 - Set 'Container network' to `<name of the container running gluetun>`.
@@ -279,7 +279,7 @@ Q. I want to find out what the gluetun incoming port is, how do i do this?
 
 - To view the assigned incoming port you can look at the contents of the text
   file `forwarded_port` located in the root of the host path for the bind mount of
-  `/gluetun`, if you have a succesful port assignment then you should see
+  `/gluetun`, if you have a successful port assignment then you should see
   the value of the port shown.
 
 ## FAQ 6. Verify VPN tunnel IP
@@ -320,7 +320,7 @@ shall cover 3 popular applications:
 - Deluge
 
 1. Open the Deluge Web UI
-1. Click on 'Pefverences'
+1. Click on 'Preferences'
 1. Click on 'Network'
 1. Incoming port will be the value for 'Incoming Port'
 1. Identify if the port matches the port [assigned to the Gluetun container](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-5-view-vpn-assigned-incoming-port)
@@ -335,8 +335,8 @@ shall cover 3 popular applications:
 
 - Nicotine+
 
-1. Open thwe NoVNC Web UI
+1. Open the NoVNC Web UI
 1. Click on 'Configure chats' (also know as 'Preferences')
 1. Go to 'Network' on the left
-1. Look for the port number (number afte the colon) for 'Public IP address'
+1. Look for the port number (number after the colon) for 'Public IP address'
 1. Identify if the port matches the port [assigned to the Gluetun container](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-5-view-vpn-assigned-incoming-port)
