@@ -340,3 +340,25 @@ shall cover 3 popular applications:
 1. Go to 'Network' on the left
 1. Look for the port number (number after the colon) for 'Public IP address'
 1. Identify if the port matches the port [assigned to the Gluetun container](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-5-view-vpn-assigned-incoming-port)
+
+## FAQ 9. Warnings shown in Gluetun
+
+Q. I am seeing the following warnings in the Gluetun log, what is causing this and how can i fix it?
+
+```text
+2026-12-02T22:56:06Z WARN BLOCK_SURVEILLANCE is obsolete because its DNS block lists are not longer maintained
+2026-12-02T22:56:06Z WARN DNS_KEEP_NAMESERVER is obsolete because you should use the built-in server which now forwards local names to private DNS resolvers found in /etc/resolv.conf at container start
+2026-12-02T22:56:06Z WARN You are using the old environment variable STORAGE_FILEPATH, please consider changing it to STORAGE_SERVERS_DIRECTORY_PATH
+2026-12-02T22:56:06Z WARN You are using the old environment variable FIREWALL_DEBUG, please consider changing it to FIREWALL_IPTABLES_LOG_LEVEL
+2026-12-02T22:56:06Z WARN You are using the old environment variable DNS_ADDRESS, please consider changing it to DNS_UPSTREAM_PLAIN_ADDRESSES
+```
+
+Thisi s due to changes in the Gluetun image which require changes to the
+template, this has been done however updates are not pushed out to end users so
+you will need to fix up your configuration manually, here are the changes:
+
+1. Delete variable (env var) `BLOCK_SURVEILLANCE`
+1. Delete variable (env var) `DNS_KEEP_NAMESERVER`
+1. Delete variable (env var) `DNS_UPSTREAM_PLAIN_ADDRESSES` (can cause ip leak, thus recommend delete)
+1. Rename variable (env var) `STORAGE_FILEPATH` to `STORAGE_SERVERS_DIRECTORY_PATH` and change the value to be `/gluetun/storage/`
+1. Rename variable (env var) `FIREWALL_DEBUG` to `FIREWALL_IPTABLES_LOG_LEVEL` and set the value to `info`
