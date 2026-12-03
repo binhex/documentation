@@ -322,7 +322,7 @@ shall cover 3 popular applications:
 1. Click on 'Pefverences'
 1. Click on 'Network'
 1. Incoming port will be the value for 'Incoming Port'
-1. Identify if the port matches the port assigned to the Gluetun container
+1. Identify if the port matches the port [assigned to the Gluetun container](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-5-view-vpn-assigned-incoming-port)
 
 - qBittorrent
 
@@ -330,7 +330,7 @@ shall cover 3 popular applications:
 1. Click on 'Options'
 1. Click on 'Connection' tab
 1. Incoming port will be the value for 'Port used for incoming connections:'
-1. Identify if the port matches the port assigned to the Gluetun container
+1. Identify if the port matches the port [assigned to the Gluetun container](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-5-view-vpn-assigned-incoming-port)
 
 - Nicotine+
 
@@ -338,4 +338,4 @@ shall cover 3 popular applications:
 1. Click on 'Configure chats' (also know as 'Preferences')
 1. Go to 'Network' on the left
 1. Look for the port number (number afte the colon) for 'Public IP address'
-1. Identify if the port matches the port assigned to the Gluetun container
+1. Identify if the port matches the port [assigned to the Gluetun container](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-5-view-vpn-assigned-incoming-port)
