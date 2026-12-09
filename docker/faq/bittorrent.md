@@ -6,9 +6,11 @@ Q. My download/upload speeds are low when connected to the VPN tunnel. What coul
 
 There are multiple potential causes for low speeds. Here is a list of the common ones:
 
-- For Deluge specific speed improvements see [Deluge FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/deluge.md#faq-1-slow-download-speeds)
+- There are specific tweaks you can make to Deluge and qBittorrent to improve speeds, these can result in dramatic changes:
 
-- For qBittorrent specific speed improvements see [qBittorrent FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrent.md#faq-1-slow-download-speeds)
+  - For Deluge specific speed improvements see [Deluge FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/deluge.md#faq-1-slow-download-speeds)
+
+  - For qBittorrent specific speed improvements see [qBittorrent FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrent.md#faq-1-slow-download-speeds)
 
 - Incoming port not defined correctly - This is the main cause of low speeds. If you want to maintain high upload/download rates, then you MUST have a working incoming port. If you are using PIA as your VPN provider, then this will be done for you automatically, as long as you are connected to an endpoint that supports port forwarding (see list below) AND STRICT_PORT_FORWARD is set to "yes". If you are using another VPN provider, then you will need to find out if your VPN provider supports port forwarding and what mechanism they use to allocate the port, and finally configure the application to use the port.
 PIA endpoints that support port forwarding (incoming port) can be seen in the log file /config/supervisord.log
