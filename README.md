@@ -8,117 +8,63 @@ Links to documentation for software located in the binhex repositories.
 
 ### Guides
 
----
-
-#### VPN Docker Guide
-
-Guide on how to do the initial setup for VPN-enabled Docker images.
-https://github.com/binhex/documentation/blob/master/docker/guides/vpn.md
-
-
-#### FAQs
+[Gluetun Guide](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md) - Guide on how to do the initial setup and configuration for Gluetun.
 
 ---
 
-##### General Docker FAQ
+### FAQs
 
-Frequently asked questions regarding general Docker usage.
-https://github.com/binhex/documentation/blob/master/docker/faq/general.md
+#### General FAQs
 
+[General Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/general.md) - Frequently asked questions regarding general Docker usage.
 
-##### VPN Docker FAQ
+[Bittorrent FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/bittorrent.md) - Frequently asked questions regarding general Bittorrent usage and download speeds.
 
-Frequently asked questions regarding VPN-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/vpn.md
+[Unraid Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/unraid.md) - Frequently asked questions regarding Unraid general Docker usage.
 
+[VPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/vpn.md) - Frequently asked questions regarding VPN-specific configuration.
 
-##### SABnzbdVPN Docker FAQ
+#### Application FAQs
 
-Frequently asked questions regarding SABnzbd+ specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/sabnzbdvpn.md
+[SABnzbdVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/sabnzbdvpn.md) - Frequently asked questions regarding SABnzbd+ specific configuration.
 
+[Deluge FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/deluge.md) - Frequently asked questions regarding Deluge-specific configuration.
 
-##### DelugeVPN Docker FAQ
+[DelugeVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/delugevpn.md) - Frequently asked questions regarding DelugeVPN-specific configuration.
 
-Frequently asked questions regarding Deluge-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/delugevpn.md
+[PyCharm Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/pycharm.md) - Frequently asked questions regarding PyCharm-specific configuration.
 
-##### PyCharm Docker FAQ
+[qBittorrent FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrent.md) - Frequently asked questions regarding qBittorrent-specific configuration.
 
-Frequently asked questions regarding PyCharm-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/pycharm.md
+[qBittorrentVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrentvpn.md) - Frequently asked questions regarding qBittorrentVPN-specific configuration.
 
-##### qBittorrentVPN Docker FAQ
+[rTorrentVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/rtorrentvpn.md) - Frequently asked questions regarding rTorrentVPN-specific configuration.
 
-Frequently asked questions regarding qBittorrent-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrentvpn.md
+[Sonarr Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/sonarr.md) - Frequently asked questions regarding Sonarr-specific configuration.
 
-##### Sonarr Docker FAQ
+[Plex Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/plex.md) - Frequently asked questions regarding Plex-specific configuration.
 
-Frequently asked questions regarding Sonarr-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/sonarr.md
+[UrBackup Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/urbackup.md) - Frequently asked questions regarding UrBackup-specific configuration.
 
-##### Plex Docker FAQ
+[Preclear Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/preclear.md) - Frequently asked questions regarding Preclear Docker usage.
 
-Frequently asked questions regarding Plex-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/plex.md
+[Minecraft Server Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/minecraftserver.md) - Frequently asked questions regarding Minecraft Server-specific configuration.
 
-##### UrBackup Docker FAQ
+[Minecraft Bedrock Server Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/minecraftbedrockserver.md) - Frequently asked questions regarding Minecraft Bedrock Server-specific configuration.
 
-Frequently asked questions regarding UrBackup-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/urbackup.md
+[Crafty Controller Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/crafty.md) - Frequently asked questions regarding Crafty Controller-specific configuration.
 
-##### Preclear Docker FAQ
+[Code-Server Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/code-server.md) - Frequently asked questions regarding Code-Server-specific configuration.
 
-Frequently asked questions regarding Preclear Docker usage.
-https://github.com/binhex/documentation/blob/master/docker/faq/preclear.md
+[Rclone Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/rclone.md) - Frequently asked questions regarding Rclone-specific configuration.
 
-##### Minecraft Server Docker FAQ
+[Jellyfin Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/jellyfin.md) - Frequently asked questions regarding Jellyfin-specific configuration.
 
-Frequently asked questions regarding Minecraft Server-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/minecraftserver.md
-
-##### Minecraft Bedrock Server Docker FAQ
-
-Frequently asked questions regarding Minecraft Bedrock Server-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/minecraftbedrockserver.md
-
-##### Crafty Controller Docker FAQ
-
-Frequently asked questions regarding Crafty Controller-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/crafty.md
-
-##### Code-Server Docker FAQ
-
-Frequently asked questions regarding Code-Server-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/code-server.md
-
-##### Rclone Docker FAQ
-
-Frequently asked questions regarding Rclone-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/rclone.md
-
-##### Jellyfin Docker FAQ
-
-Frequently asked questions regarding Jellyfin-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/jellyfin.md
-
-##### bitmagnet Docker FAQ
-
-Frequently asked questions regarding bitmagnet-specific configuration.
-https://github.com/binhex/documentation/blob/master/docker/faq/bitmagnet.md
-
-##### Unraid Docker FAQ
-
-Frequently asked questions regarding Unraid general Docker usage.
-https://github.com/binhex/documentation/blob/master/docker/faq/unraid.md
+[bitmagnet Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/bitmagnet.md) - Frequently asked questions regarding bitmagnet-specific configuration.
 
 #### Help
 
-##### Further Help
-
-Instructions for further help if required.
-https://github.com/binhex/documentation/blob/master/docker/faq/help.md
+[Further Help](https://github.com/binhex/documentation/blob/master/docker/faq/help.md) - Instructions for further help if required.
 
 ---
 If you appreciate my work, then please consider buying me a beer  :D
