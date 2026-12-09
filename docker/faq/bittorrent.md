@@ -6,6 +6,10 @@ Q. My download/upload speeds are low when connected to the VPN tunnel. What coul
 
 There are multiple potential causes for low speeds. Here is a list of the common ones:
 
+- For Deluge specific speed improvements see [Deluge FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/deluge.md#faq-1-slow-download-speeds)
+
+- For qBittorrent specific speed improvements see [qBittorrent FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrent.md#faq-1-slow-download-speeds)
+
 - Incoming port not defined correctly - This is the main cause of low speeds. If you want to maintain high upload/download rates, then you MUST have a working incoming port. If you are using PIA as your VPN provider, then this will be done for you automatically, as long as you are connected to an endpoint that supports port forwarding (see list below) AND STRICT_PORT_FORWARD is set to "yes". If you are using another VPN provider, then you will need to find out if your VPN provider supports port forwarding and what mechanism they use to allocate the port, and finally configure the application to use the port.
 PIA endpoints that support port forwarding (incoming port) can be seen in the log file /config/supervisord.log
 
@@ -15,7 +19,7 @@ PIA endpoints that support port forwarding (incoming port) can be seen in the lo
 
 - Highly fragmented disk - If your disk has a lot of fragmentation, then speeds can be low due to the significantly reduced I/O that a fragmented disk can cause. This can be fixed by performing a disk defrag to optimize the disk.
 
-- Name resolution not working - When specifying the NAME_SERVER value, you must keep in mind that your ISP's name servers will most probably block name resolution for everything that doesn't have a source IP address owned by them. Thus, when the VPN tunnel is established, name resolution will most likely fail if you're using your ISP's name servers (as your source IP will be different), and this will result in low speeds. The fix for this is to use name servers which permit usage from ANY source IP, such as Google or FreeDNS, both of which are set by default.
+- Name resolution not working - Ensure you have working name resolution, you must keep in mind that your ISP's name servers will most probably block name resolution for everything that doesn't have a source IP address owned by them. Thus, when the VPN tunnel is established, name resolution will most likely fail if you're using your ISP's name servers (as your source IP will be different), and this will result in low speeds. The fix for this is to use name servers which permit usage from ANY source IP, such as Google or FreeDNS.
 
 - Writing incomplete/partial downloads directly to the Unraid array - Unraid writes to the array are normally slow, typically being in the range 20MB/s to 50MB/s depending on hardware. Due to this low write speed, you may see issues when a torrent client attempts to write incomplete/partial downloads directly to the array, especially when multiple writes from different downloads are in progress. The fix is to write to a cache drive (preferably SSD) or use the 'Unassigned Devices' plugin to connect to a single drive (again preferably SSD) - see below for details on this.
 
@@ -24,7 +28,3 @@ PIA endpoints that support port forwarding (incoming port) can be seen in the lo
 - Consumer grade routers are notoriously underpowered with slow processors and very little RAM. This can result in low or fluctuating download/upload speeds. This is particularly true when torrenting, as this causes a heavy burden on the router due to multiple (sometimes hundreds) of connections from peers. The solution to this is either simply swap out the router with something more powerful (such as a pfSense box) or reduce the number of connections, either globally or per torrent in the torrent client.
 
 - Realtek NICs - If you have a Realtek NIC in your custom built router (e.g. pfSense), then this can cause intermittent yo-yo dl/ul speeds, or even cause a complete internet outage when torrenting. This is due to poor driver support by Realtek. The advice in this case is to replace the NIC with an Intel card.
-
-- For Deluge specific speed improvements see [Deluge FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/deluge.md#faq-1-slow-download-speeds)
-
-- For qBittorrent specific speed improvements see [qBittorrent FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrent.md#faq-1-slow-download-speeds)

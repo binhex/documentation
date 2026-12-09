@@ -26,19 +26,11 @@ Links to documentation for software located in the binhex repositories.
 
 #### Application FAQs
 
-[SABnzbdVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/sabnzbdvpn.md) - Frequently asked questions regarding SABnzbd+ specific configuration.
-
 [Deluge FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/deluge.md) - Frequently asked questions regarding Deluge-specific configuration.
-
-[DelugeVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/delugevpn.md) - Frequently asked questions regarding DelugeVPN-specific configuration.
 
 [PyCharm Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/pycharm.md) - Frequently asked questions regarding PyCharm-specific configuration.
 
 [qBittorrent FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrent.md) - Frequently asked questions regarding qBittorrent-specific configuration.
-
-[qBittorrentVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrentvpn.md) - Frequently asked questions regarding qBittorrentVPN-specific configuration.
-
-[rTorrentVPN Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/rtorrentvpn.md) - Frequently asked questions regarding rTorrentVPN-specific configuration.
 
 [Sonarr Docker FAQ](https://github.com/binhex/documentation/blob/master/docker/faq/sonarr.md) - Frequently asked questions regarding Sonarr-specific configuration.
 
