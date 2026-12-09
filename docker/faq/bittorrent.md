@@ -25,6 +25,6 @@ PIA endpoints that support port forwarding (incoming port) can be seen in the lo
 
 - Realtek NICs - If you have a Realtek NIC in your custom built router (e.g. pfSense), then this can cause intermittent yo-yo dl/ul speeds, or even cause a complete internet outage when torrenting. This is due to poor driver support by Realtek. The advice in this case is to replace the NIC with an Intel card.
 
-- For Deluge specific speed improvements see XXX
+- For Deluge specific speed improvements see [Deluge FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/deluge.md#faq-1-slow-download-speeds)
 
-- For qBittorrent specific speed improvements see XXX
+- For qBittorrent specific speed improvements see [qBittorrent FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/qbittorrent.md#faq-1-slow-download-speeds)

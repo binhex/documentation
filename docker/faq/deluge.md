@@ -10,4 +10,4 @@ There are multiple potential causes for low speeds. Here is a list of the Deluge
 
 - Rate limit overhead enabled - If the option in the Deluge Web UI in the "Bandwidth" section labelled "Rate limit IP overhead" is ticked, this can result in low speeds. Please untick this option.
 
-- For general tips on improving speed for bittorrent see XXX
+- For general tips on improving speed for bittorrent see [Bittorrent FAQ's](https://github.com/binhex/documentation/blob/master/docker/faq/bittorrent.md#faq-1-slow-download-speeds)
