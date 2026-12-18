@@ -404,7 +404,7 @@ unique (use container name for the config path) for each container.
 
 Note: If you are using VPN provider ProtonVPN then please ensure you read [this](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-2-protonvpn-connection-issues)
 
-## FAQ 11. Gluetun errorstartup issues
+## FAQ 11. Gluetun startup issues
 
 Q. I am seeing the error 'starting port forwarding service: port forwarding for
 the first time: server does not support port forwarding - retrying in 5s
@@ -413,7 +413,7 @@ the first time: server does not support port forwarding - retrying in 5s
 This is due to the VPN endpoint that Gluetun connected to not supporting port
 forwarding, but you have `VPN_PORT_FORWARDING` set to `on`. The fix is to ensure
 that `PORT_FORWARD_ONLY` is set to `on`, thus ensuring any endpoint you connect
-to always supports port forwarding - see xxxxx.
+to always supports port forwarding - see [Step 2.](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#unraid-users)
 
 Q. I am seeing the error `getting external IPv4 address: <err> - make sure you
 have +pmp at the end of your OpenVPN username or that your Wireguard key is set
