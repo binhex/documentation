@@ -51,6 +51,9 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
      if you are unsure what this should be.
    - **VPN_PORT_FORWARDING** set to `on` if you want incoming connections.
      Skip it if you do not.
+   - **PORT_FORWARD_ONLY** set to `on` if you only want to connect to endpoints
+     that support port forwarding (set to `on` if `VPN_PORT_FORWARDING` = `on`).
+     Skip it if you do not.
    - Leave **Extra Parameters** as the template gives it. It already contains
      `--cap-add=NET_ADMIN --device /dev/net/tun:/dev/net/tun`, which Gluetun
      needs to create the tunnel.
@@ -69,7 +72,7 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
    - **Network Type** change it to `Container` and enter the Gluetun container
      name, for example `gluetun-qbittorrent`.
    - **Remove the app's own port mappings.** They are no longer used, because
-     the ports now live on Gluetun.
+     the ports are now defined in the Gluetun container.
    - **GLUETUN_INCOMING_PORT** set to `yes` if you enabled port forwarding.
    - **GLUETUN_CONTROL_SERVER_PORT** set to `8000`.
    - **GLUETUN_CONTROL_SERVER_USERNAME** set to the username from the Gluetun
@@ -78,6 +81,11 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
      auth role.
 6. Start the Gluetun container first, watch its log until it reports it is
    connected and shows your VPN public IP, then start the app.
+
+### Notes
+
+- It is recommended NOT to backup the Gluetun container via the UNRAID Plugin `Appdata Backup` - The reason for this is that 'Appdata Backup' can cause the Gluetun container to be stopped in order to be backed up, this would cuase an interruption in the networking and thus cause failures for all containers sharing the Gluetun containers network.
+- It is recommended NOT to automatically update the Gluetun container vias the UNRAID Plugin `CA Auto Update Applications` - The reason for this is that a Docker image update requires the deletion and re-creation of the Gluetun container, this will cause an interruption for all containers sharing the Gluetun containers networking. If you wish to update Gluetun then please stop all containers sharing the Gluetun container network, update the Gluetun container and then start the containers sharing the Gluetun containers network again through the UNRAID Web UI Docker page (NOT the Dashboard or CLI).
 
 ## Non-UNRAID users
 
@@ -395,3 +403,40 @@ is unqiue (increment port by 1 for example) and the configuration paths are
 unique (use container name for the config path) for each container.
 
 Note: If you are using VPN provider ProtonVPN then please ensure you read [this](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-2-protonvpn-connection-issues)
+
+## FAQ 11. Gluetun errorstartup issues
+
+Q. I am seeing the error 'starting port forwarding service: port forwarding for
+the first time: server does not support port forwarding - retrying in 5s
+(attempt 1/30)' what does this mean and how can i fix it?
+
+This is due to the VPN endpoint that Gluetun connected to not supporting port
+forwarding, but you have `VPN_PORT_FORWARDING` set to `on`. The fix is to ensure
+that `PORT_FORWARD_ONLY` is set to `on`, thus ensuring any endpoint you connect
+to always supports port forwarding - see xxxxx.
+
+Q. I am seeing the error `getting external IPv4 address: <err> - make sure you
+have +pmp at the end of your OpenVPN username or that your Wireguard key is set
+to work with PMP` what does this mean and how can i fix it?
+
+This is specific to ProtonVPN and the use of OpenVPN, if you use this
+combination then you must ensure that you suffix the ProtonVPN username with
+`+pmp`.
+
+## FAQ 12. UNRAID template issues
+
+Q. I am seeing an error when attempting to 'apply' (start) the binhex Gluetun
+container, why is this happening and how can i fix it?.
+
+There is currently a UNRAID limitation on UNRAID Template sizes, due to fact
+that the Gluetun container has a lot of env vars this limit can be exceeded
+leading to a incorrectly trimmed template. Issiue the following command to
+temporarily extend the permitted maximum env vars:
+
+```bash
+echo "max_input_vars = 2000" > /etc/php.d/zz-max-input-vars.ini
+/etc/rc.d/rc.php-fpm reload
+```
+
+**Note** If you want to make this change permanent then please add the above to
+your UNRAID 'go' file (boot startup script).
