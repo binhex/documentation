@@ -43,8 +43,8 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
    | `VPN_SERVICE_PROVIDER` | `<your vpn provider>` | ProtonVPN recommended. |
    | `VPN_TYPE` | `wireguard` or `openvpn` | Gluetun only currently supports `openvpn` out of the box for VPN provider PIA |
    | `WIREGUARD_PRIVATE_KEY` | `<your wireGuard private key>` | ProtonVPN and AirVPN only. |
-   | `OPENVPN_USER` | `<your vpn username>` | Contact your VPN provider for this. |
-   | `OPENVPN_PASSWORD` | `<your vpn password>` | Contact your VPN provider for this. |
+   | `OPENVPN_USER` | `<your vpn username>` | Fill in if using `VPN_TYPE` `openvpn`, else skip, contact your VPN provider for this. |
+   | `OPENVPN_PASSWORD` | `<your vpn password>` | Fill in if using `VPN_TYPE` `openvpn`, else skip, contact your VPN provider for this. |
    | `SERVER_COUNTRIES` | `<selected country>` | Country you want to exit from. Leave the city, region and hostname fields blank unless you need them. |
    | `FIREWALL_OUTBOUND_SUBNETS` | `<your lan range in CIDR format>` | Your LAN subnet in CIDR form e.g. `192.168.1.0/24`, [see here](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-1-identify-lan) if you are unsure what this should be. |
    | `VPN_PORT_FORWARDING` | `on` | Skip it if you do not want incoming connections. |
