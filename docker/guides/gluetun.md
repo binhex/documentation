@@ -37,24 +37,24 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
    simply not work.
 
 2. Fill in the Gluetun template. This is the bare minimum that matters:
-   - **Path: /gluetun** set it to somewhere on your cache, for example
+   - `Path: /gluetun` set it to somewhere on your cache, for example
      `/mnt/cache/appdata/config/gluetun-qbittorrent`.
-   - **VPN_SERVICE_PROVIDER** `protonvpn`, `private internet access`, `airvpn`
+   - `VPN_SERVICE_PROVIDER` `protonvpn`, `private internet access`, `airvpn`
      and so on.
-   - **VPN_TYPE** `wireguard` for ProtonVPN and AirVPN and `openvpn` for PIA.
-   - **Credentials** for your provider, see the list above.
-   - **SERVER_COUNTRIES** a country you want to exit from, for example
+   - `VPN_TYPE` `wireguard` for ProtonVPN and AirVPN and `openvpn` for PIA.
+   - `Credentials` for your provider, see the list above.
+   - `SERVER_COUNTRIES` a country you want to exit from, for example
      `Netherlands`. Leave the city, region and hostname fields blank unless you
      need them.
-   - **FIREWALL_OUTBOUND_SUBNETS** your LAN subnet in CIDR form, for example
+   - `FIREWALL_OUTBOUND_SUBNETS` your LAN subnet in CIDR form, for example
      `192.168.1.0/24`, [see here](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-1-identify-lan)
      if you are unsure what this should be.
-   - **VPN_PORT_FORWARDING** set to `on` if you want incoming connections.
+   - `VPN_PORT_FORWARDING` set to `on` if you want incoming connections.
      Skip it if you do not.
-   - **PORT_FORWARD_ONLY** set to `on` if you only want to connect to endpoints
+   - `PORT_FORWARD_ONLY` set to `on` if you only want to connect to endpoints
      that support port forwarding (set to `on` if `VPN_PORT_FORWARDING` = `on`).
      Skip it if you do not.
-   - Leave **Extra Parameters** as the template gives it. It already contains
+   - Leave `Extra Parameters` as the template gives it. It already contains
      `--cap-add=NET_ADMIN --device /dev/net/tun:/dev/net/tun`, which Gluetun
      needs to create the tunnel.
 3. Add the app's WebUI port to the **gluetun** template, not to the app. For
@@ -63,21 +63,21 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
    owns all the published ports.
 4. If you want the app to pick up the forwarded port automatically (see the
    next section), also set on the Gluetun template:
-   - **HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE** set to
+   - `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE` set to
      `{"auth":"basic","username":"<username>","password":"<password>"}`
    - Keep the control server **container** port at `8000`. The host side of
      that mapping can be anything that is free, for example `8001`, because the
      app talks to Gluetun internally and always uses `8000`.
 5. Now edit the app container, for example `binhex-qbittorrent`:
-   - **Network Type** change it to `Container` and enter the Gluetun container
+   - `Network Type` change it to `Container` and enter the Gluetun container
      name, for example `gluetun-qbittorrent`.
    - **Remove the app's own port mappings.** They are no longer used, because
      the ports are now defined in the Gluetun container.
-   - **GLUETUN_INCOMING_PORT** set to `yes` if you enabled port forwarding.
-   - **GLUETUN_CONTROL_SERVER_PORT** set to `8000`.
-   - **GLUETUN_CONTROL_SERVER_USERNAME** set to the username from the Gluetun
+   - `GLUETUN_INCOMING_PORT` set to `yes` if you enabled port forwarding.
+   - `GLUETUN_CONTROL_SERVER_PORT` set to `8000`.
+   - `GLUETUN_CONTROL_SERVER_USERNAME` set to the username from the Gluetun
      auth role.
-   - **GLUETUN_CONTROL_SERVER_PASSWORD** set to the password from the Gluetun
+   - `GLUETUN_CONTROL_SERVER_PASSWORD` set to the password from the Gluetun
      auth role.
 6. Start the Gluetun container first, watch its log until it reports it is
    connected and shows your VPN public IP, then start the app.
