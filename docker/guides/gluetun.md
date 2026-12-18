@@ -48,7 +48,6 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
    | `SERVER_COUNTRIES` | `<selected country>` | Country you want to exit from. Leave the city, region and hostname fields blank unless you need them. |
    | `FIREWALL_OUTBOUND_SUBNETS` | `<your lan range in CIDR format>` | Your LAN subnet in CIDR form e.g. `192.168.1.0/24`, [see here](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-1-identify-lan) if you are unsure what this should be. |
    | `VPN_PORT_FORWARDING` | `on` | Skip it if you do not want incoming connections. |
-   | `PORT_FORWARD_ONLY` | `on` | Only connect to endpoints that support port forwarding; set to `on` if `VPN_PORT_FORWARDING` is `on`. Skip it if you do not. |
    | `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE` | `{"auth":"basic","username":"<your control server username>","password":"<your control server password>"}` | Only if you want the app to pick up the forwarded port automatically (see the next section). |
 
    Other fields that are not environment variables:
@@ -405,15 +404,6 @@ unique (use container name for the config path) for each container.
 Note: If you are using VPN provider ProtonVPN then please ensure you read [this](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-2-protonvpn-connection-issues)
 
 ## FAQ 11. Gluetun startup issues
-
-Q. I am seeing the error `starting port forwarding service: port forwarding for
-the first time: server does not support port forwarding - retrying in 5s
-(attempt 1/30)` what does this mean and how can i fix it?
-
-This is due to the VPN endpoint that Gluetun connected to not supporting port
-forwarding, but you have `VPN_PORT_FORWARDING` set to `on`. The fix is to ensure
-that `PORT_FORWARD_ONLY` is set to `on`, thus ensuring any endpoint you connect
-to always supports port forwarding - see [Step 2.](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#unraid-users)
 
 Q. I am seeing the error `getting external IPv4 address: <err> - make sure you
 have +pmp at the end of your OpenVPN username or that your Wireguard key is set
