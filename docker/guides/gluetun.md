@@ -37,55 +37,55 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
    simply not work.
 
 2. Fill in the Gluetun template. This is the bare minimum that matters:
+
+   | Variable | Value | Notes |
+   | --- | --- | --- |
+   | `VPN_SERVICE_PROVIDER` | `<your vpn provider>` | ProtonVPN recommended. |
+   | `VPN_TYPE` | `wireguard` or `openvpn` | Gluetun only currently supports `openvpn` out of the box for VPN provider PIA |
+   | `WIREGUARD_PRIVATE_KEY` | `<your wireGuard private key>` | ProtonVPN and AirVPN only. |
+   | `OPENVPN_USER` | `<your vpn username>` | Contact your VPN provider for this. |
+   | `OPENVPN_PASSWORD` | `<your vpn password>` | Contact your VPN provider for this. |
+   | `SERVER_COUNTRIES` | `<selected country>` | Country you want to exit from. Leave the city, region and hostname fields blank unless you need them. |
+   | `FIREWALL_OUTBOUND_SUBNETS` | `<your lan range in CIDR format>` | Your LAN subnet in CIDR form e.g. `192.168.1.0/24`, [see here](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-1-identify-lan) if you are unsure what this should be. |
+   | `VPN_PORT_FORWARDING` | `on` | Skip it if you do not want incoming connections. |
+   | `PORT_FORWARD_ONLY` | `on` | Only connect to endpoints that support port forwarding; set to `on` if `VPN_PORT_FORWARDING` is `on`. Skip it if you do not. |
+   | `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE` | `{"auth":"basic","username":"<your control server username>","password":"<your control server password>"}` | Only if you want the app to pick up the forwarded port automatically (see the next section). |
+
+   Other fields that are not environment variables:
+
    - `Path: /gluetun` set it to somewhere on your cache, for example
      `/mnt/cache/appdata/config/gluetun-qbittorrent`.
-   - `VPN_SERVICE_PROVIDER` `protonvpn`, `private internet access`, `airvpn`
-     and so on.
-   - `VPN_TYPE` `wireguard` for ProtonVPN and AirVPN and `openvpn` for PIA.
-   - `Credentials` for your provider, see the list above.
-   - `SERVER_COUNTRIES` a country you want to exit from, for example
-     `Netherlands`. Leave the city, region and hostname fields blank unless you
-     need them.
-   - `FIREWALL_OUTBOUND_SUBNETS` your LAN subnet in CIDR form, for example
-     `192.168.1.0/24`, [see here](https://github.com/binhex/documentation/blob/master/docker/guides/gluetun.md#faq-1-identify-lan)
-     if you are unsure what this should be.
-   - `VPN_PORT_FORWARDING` set to `on` if you want incoming connections.
-     Skip it if you do not.
-   - `PORT_FORWARD_ONLY` set to `on` if you only want to connect to endpoints
-     that support port forwarding (set to `on` if `VPN_PORT_FORWARDING` = `on`).
-     Skip it if you do not.
    - Leave `Extra Parameters` as the template gives it. It already contains
      `--cap-add=NET_ADMIN --device /dev/net/tun:/dev/net/tun`, which Gluetun
      needs to create the tunnel.
+   - If you set the control server auth role, keep the control server
+     **container** port at `8000`. The host side of that mapping can be
+     anything that is free, for example `8001`, because the app talks to
+     Gluetun internally and always uses `8000`.
 3. Add the app's WebUI port to the **gluetun** template, not to the app. For
    example a port mapping of `8080` to `8080` for qBittorrent's WebUI, or `8112`
    to `8112` for Deluge. Once the app sits inside Gluetun's network, Gluetun
    owns all the published ports.
-4. If you want the app to pick up the forwarded port automatically (see the
-   next section), also set on the Gluetun template:
-   - `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE` set to
-     `{"auth":"basic","username":"<username>","password":"<password>"}`
-   - Keep the control server **container** port at `8000`. The host side of
-     that mapping can be anything that is free, for example `8001`, because the
-     app talks to Gluetun internally and always uses `8000`.
-5. Now edit the app container, for example `binhex-qbittorrent`:
-   - `Network Type` change it to `Container` and enter the Gluetun container
-     name, for example `gluetun-qbittorrent`.
+4. Now edit the app container, for example `binhex-qbittorrent`:
+
+   | Variable | Value | Notes |
+   | --- | --- | --- |
+   | `Network Type` | `Container` | Enter the Gluetun container name, for example `gluetun-qbittorrent`. |
+   | `GLUETUN_INCOMING_PORT` | `yes` | Only if you enabled port forwarding. |
+   | `GLUETUN_CONTROL_SERVER_PORT` | `8000` | Port of the Gluetun HTTP Control Server. |
+   | `GLUETUN_CONTROL_SERVER_USERNAME` | `<your control server username>` | Same username as in the Gluetun auth role. |
+   | `GLUETUN_CONTROL_SERVER_PASSWORD` | `<your control server password>` | Same password as in the Gluetun auth role. |
+
    - **Remove the app's own port mappings.** They are no longer used, because
      the ports are now defined in the Gluetun container.
-   - `GLUETUN_INCOMING_PORT` set to `yes` if you enabled port forwarding.
-   - `GLUETUN_CONTROL_SERVER_PORT` set to `8000`.
-   - `GLUETUN_CONTROL_SERVER_USERNAME` set to the username from the Gluetun
-     auth role.
-   - `GLUETUN_CONTROL_SERVER_PASSWORD` set to the password from the Gluetun
-     auth role.
-6. Start the Gluetun container first, watch its log until it reports it is
-   connected and shows your VPN public IP, then start the app.
+
+5. Start the Gluetun container first, watch its log until it reports it is
+connected and shows your VPN public IP, then start the app.
 
 ### Notes
 
-- It is recommended NOT to backup the Gluetun container via the UNRAID Plugin `Appdata Backup` - The reason for this is that 'Appdata Backup' can cause the Gluetun container to be stopped in order to be backed up, this would cuase an interruption in the networking and thus cause failures for all containers sharing the Gluetun containers network.
-- It is recommended NOT to automatically update the Gluetun container vias the UNRAID Plugin `CA Auto Update Applications` - The reason for this is that a Docker image update requires the deletion and re-creation of the Gluetun container, this will cause an interruption for all containers sharing the Gluetun containers networking. If you wish to update Gluetun then please stop all containers sharing the Gluetun container network, update the Gluetun container and then start the containers sharing the Gluetun containers network again through the UNRAID Web UI Docker page (NOT the Dashboard or CLI).
+- It is recommended **NOT** to backup the Gluetun container via the UNRAID Plugin `Appdata Backup` - The reason for this is that 'Appdata Backup' can cause the Gluetun container to be stopped in order to be backed up, this would cuase an interruption in the networking and thus cause failures for all containers sharing the Gluetun containers network.
+- It is recommended **NOT** to automatically update the Gluetun container vias the UNRAID Plugin `CA Auto Update Applications` - The reason for this is that a Docker image update requires the deletion and re-creation of the Gluetun container, this will cause an interruption for all containers sharing the Gluetun containers networking. If you wish to update Gluetun then please stop all containers sharing the Gluetun container network, update the Gluetun container and then start the containers sharing the Gluetun containers network again through the UNRAID Web UI Docker page (NOT the Dashboard or CLI).
 
 ## Non-UNRAID users
 
@@ -406,9 +406,9 @@ Note: If you are using VPN provider ProtonVPN then please ensure you read [this]
 
 ## FAQ 11. Gluetun startup issues
 
-Q. I am seeing the error 'starting port forwarding service: port forwarding for
+Q. I am seeing the error `starting port forwarding service: port forwarding for
 the first time: server does not support port forwarding - retrying in 5s
-(attempt 1/30)' what does this mean and how can i fix it?
+(attempt 1/30)` what does this mean and how can i fix it?
 
 This is due to the VPN endpoint that Gluetun connected to not supporting port
 forwarding, but you have `VPN_PORT_FORWARDING` set to `on`. The fix is to ensure
