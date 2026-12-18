@@ -70,7 +70,7 @@ its wiki: <https://github.com/qdm12/gluetun-wiki>
 
    | Variable | Value | Notes |
    | --- | --- | --- |
-   | `Network Type` | `Container` | Enter the Gluetun container name, for example `gluetun-qbittorrent`. |
+   | `Network Type` | `<gluetun container name>` | Enter the Gluetun container name, for example `gluetun-qbittorrent`. |
    | `GLUETUN_INCOMING_PORT` | `yes` | Only if you enabled port forwarding. |
    | `GLUETUN_CONTROL_SERVER_PORT` | `8000` | Port of the Gluetun HTTP Control Server. |
    | `GLUETUN_CONTROL_SERVER_USERNAME` | `<your control server username>` | Same username as in the Gluetun auth role. |
