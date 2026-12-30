@@ -1,4 +1,4 @@
-# **bitmagnet Docker FAQ**
+# **Bitmagnet Docker FAQ**
 
 **Q1.** I have set category 'xxx' to be deleted by defining it in the config.yml under the section 'delete_content_types', but I still see the number of items going up. Why is this?
 
